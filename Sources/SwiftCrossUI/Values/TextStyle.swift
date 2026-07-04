@@ -94,63 +94,68 @@ extension Font.TextStyle {
         .watch: watchTextStyles,
     ]
 
+    // Point sizes bumped up from Apple's baseline desktop scale (originally
+    // 10-26pt) for better readability on Windows: the original scale reads
+    // very small next to native Windows apps at typical desktop viewing
+    // distances/DPI. Pure numeric-constant change only - no CSS/GtkSettings
+    // involved.
     private static let desktopTextStyles: [Self: Resolved] = [
         .largeTitle: Resolved(
-            pointSize: 26,
+            pointSize: 30,
             emphasizedWeight: .bold,
-            lineHeight: 32
+            lineHeight: 36
         ),
         .title: Resolved(
-            pointSize: 22,
+            pointSize: 26,
             emphasizedWeight: .bold,
-            lineHeight: 26
+            lineHeight: 31
         ),
         .title2: Resolved(
-            pointSize: 17,
+            pointSize: 20,
             emphasizedWeight: .bold,
-            lineHeight: 22
+            lineHeight: 25
         ),
         .title3: Resolved(
-            pointSize: 15,
+            pointSize: 18,
+            emphasizedWeight: .semibold,
+            lineHeight: 23
+        ),
+        .headline: Resolved(
+            pointSize: 16,
+            weight: .bold,
+            emphasizedWeight: .heavy,
+            lineHeight: 20
+        ),
+        .body: Resolved(
+            pointSize: 16,
             emphasizedWeight: .semibold,
             lineHeight: 20
         ),
-        .headline: Resolved(
-            pointSize: 13,
-            weight: .bold,
-            emphasizedWeight: .heavy,
-            lineHeight: 16
-        ),
-        .body: Resolved(
-            pointSize: 13,
-            emphasizedWeight: .semibold,
-            lineHeight: 16
-        ),
         .callout: Resolved(
-            pointSize: 12,
+            pointSize: 14,
             emphasizedWeight: .semibold,
-            lineHeight: 15
+            lineHeight: 18
         ),
         .subheadline: Resolved(
-            pointSize: 11,
+            pointSize: 13,
             emphasizedWeight: .semibold,
-            lineHeight: 14
+            lineHeight: 17
         ),
         .footnote: Resolved(
-            pointSize: 10,
+            pointSize: 12,
             emphasizedWeight: .semibold,
-            lineHeight: 13
+            lineHeight: 16
         ),
         .caption: Resolved(
-            pointSize: 10,
+            pointSize: 12,
             emphasizedWeight: .medium,
-            lineHeight: 13
+            lineHeight: 16
         ),
         .caption2: Resolved(
-            pointSize: 10,
+            pointSize: 12,
             weight: .medium,
             emphasizedWeight: .semibold,
-            lineHeight: 13
+            lineHeight: 16
         ),
     ]
 
